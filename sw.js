@@ -1,16 +1,16 @@
 // Keeps the app working without internet after the first visit.
-const CACHE = "app-2.1.18.2.297";
+const CACHE = "app-2.1.18.2.298";
 // The speech runtime (about 21 MB) is cached on first use, apart from the app, so an update never downloads it again.
 const SPEECH = "cadence-speech-v1";
 // Every app file (fonts included), written in at build time, so the app works offline from the first install.
-const CORE = ["./BinaryModule-BmeyZWwZ-DR0avtl4.js","./alegreya-sans-latin-500-DS713u5J.woff2","./alegreya-sans-latin-700-DEbcy2sF.woff2","./alegreya-sans-latin-ext-500-TH5u60nj.woff2","./alegreya-sans-latin-ext-700-HuHd3-Mg.woff2","./annotate-editor-C3lyvQim.js","./annotate-editor-CFu4-Y7u.css","./backup-cert-K2LAluPN.js","./backup-crypto-Cn0tYqCy.js","./backup-snapshot-CQ1l_qRQ.js","./boot-Ca29jT3H.js","./cadence-app-9S_wCFte.js","./cadence-app-B3OfxbF5.css","./capture-flow-Zg049-W-.js","./cinzel-latin-600-Dd5YO2UX.woff2","./clipboard-Ta-FZ8yz.js","./cormorant-garamond-italic-latin-Y14P-dkT.woff2","./cormorant-garamond-latin-CUoBjw-S.woff2","./dist-9LfjUgYE.js","./dist-BoHMOFax.js","./dist-Dz-6bxfp.js","./edu1-worker-5ckoTWrO.js","./embed-worker-Cn5rcbjh.js","./favicon.svg","./fill-docx-BOLE-5h1.js","./forms-qY3wX-HA.js","./harper_wasm_slim_bg-ChaU7UNk.wasm","./icon-192.png","./icon-512.png","./icon-maskable.png","./icon.svg","./index-BqSXzTuO.js","./index-C3gv33Uc.css","./isp-index-data-BU5Yrzb8.js","./layout-b4Y4mFcL.js","./manifest.webmanifest","./middleware-jw6O9fVx.js","./note-prefs-CVFqiox1.js","./parakeet-worker-CSF-WdI7.js","./paraphrase-model-worker-BAweVlfi.js","./pdf-t-axCQQs.js","./pdf.worker.min.mjs","./react-dom-Sb3vDXHg.js","./render-html-Ca8aDkbj.js","./schedule-sheet-B6LP7xJG.js","./slimBinary-WeLMHSVN.js","./spell-en-1.txt.gz","./spell-es-1.txt.gz","./spell-worker-Bhx_4272.js","./src-bwq87gBr.js","./store-oe5_Lt3T.js","./tinos-latin-400-normal-rilFpyjL.woff2","./xlsx-BKER4Xe2.js","./yuji-syuku-latin-CXYA-8E_.woff2","./fonts/figtree-latin-ext-hinted.woff2","./fonts/figtree-latin-ext-unhinted.woff2","./fonts/figtree-latin-hinted.woff2","./fonts/figtree-latin-unhinted.woff2","./fonts/fonts-hinted.css","./fonts/fonts-unhinted.css","./fonts/newsreader-latin-ext-hinted.woff2","./fonts/newsreader-latin-ext-unhinted.woff2","./fonts/newsreader-latin-hinted.woff2","./fonts/newsreader-latin-unhinted.woff2","./fonts/newsreader-vietnamese-hinted.woff2","./fonts/newsreader-vietnamese-unhinted.woff2"];
+const CORE = [];
 // The OCR engine for scanned PDFs (worker, core, English data, ~7 MB): kept apart from the app like the speech runtime,
 // fetched once in the background (when the page sends "warm-ocr") and kept across updates. The name changes only when the OCR files change.
 const OCR = "cadence-ocr-5.1.1";
 // edu1's model files (about 276 MB, at edu1-bench/model-ext/): downloaded by the page on the app's first open
 // (2.1.18.2.238) into this cache and served from it, kept across updates like the speech runtime.
 const EDU1_MODEL = "cadence-edu1-model-v1";
-const OCR_FILES = ["./ocr/worker.min.js","./ocr/tesseract-core-simd-lstm.wasm.js","./ocr/eng.traineddata.gz"];
+const OCR_FILES = [];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([new Request("./", { cache: "reload" }), new Request("./index.html", { cache: "reload" })]).then(() =>
